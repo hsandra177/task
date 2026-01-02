@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Külastuse registreerimine</title>
+</head>
+<body>
+    <h1>Külastuse registreerimine</h1>
+
+    <form method="POST" action="/regvisit">
+        <label for="firstNameInput">Eesnimi:</label><br>
+        <input type="text" id="firstNameInput" name="firstNameInput" required><br><br>
+
+        <label for="lastNameInput">Perekonnanimi:</label><br>
+        <input type="text" id="lastNameInput" name="lastNameInput" required><br><br>
+
+        <button type="submit">Salvesta külastus</button>
+    </form>
+
+    <hr>
+    <a href="/">Avalehele</a> | <a href="/visitlog">Vaata logi</a>
+</body>
+</html>

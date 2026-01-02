@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <title>Sandra H, veebiprogrameerimine</title>  
+  <style>
+    /* Suur pealkiri vanasõnale */
+    #vanasõna-pealkiri {
+      font-size: 1.5em;
+      margin-top: 20px;
+    }
+    /* Väiksem tekst vanasõna jaoks */
+    #vanasõna-list {
+      font-size: 1em;
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <img src="/images/vp_banner_2025_AA.jpg" alt="kursuse bänner" width="600">
+  <h1>Sandra H, veebiprogrameerimine</h1>
+  <button>vajuta</button> 
+  <p>See leht on tehtud <a href="https://www.tlu.ee">Tallinna Ülikoolis</a> veebiprogrameerimise kursusel ja ei sisalda mõistliku sisu</p>
+  <hr>
+  <p id="paev"></p>
+  <p id="kuupaev"></p>
+  <hr> 
+  <p id="vanasõna-pealkiri">Vanasõna</p>
+  <ul id="vanasõna-list"></ul>
+  <script>
+function nadalapaeva() {
+        const paevad = ["Pühapäev", "Esmaspäev", "Teisipäev", "Kolmapäev", "Neljapäev", "Reede", "Laupäev"];
+        document.getElementById("paev").textContent = "Täna on " + paevad[new Date().getDay()];
+        
+}
+
+function tellDateET(){
+    let timeNow= new Date();
+    let dateNow = timeNow.getDate();
+    let monthNow = timeNow.getMonth();
+    let yearNow = timeNow.getFullYear();
+
+  const monthNamesET= ["jaanuar" , "veebruar" , "märts" , "aprill" , "mai" , "juuni" , "juuli", 
+    "august" , "september" , "oktoober"  , "november" , "detsember"];
+
+  return dateNow + ". " + monthNamesET[monthNow] + " " + yearNow;
+  
+}
+
+  document.getElementById("kuupaev").innerText = "Täna on " + tellDateET();
+
+const vanasonad = [
+  "Ega amet leiba küsi.",
+  "Enda silmas palki ei näe, teise silmas pindu küll.",
+  "Ega töö jänes ole, et eest ära jookseb.",
+  "Enne mõtle, siis ütle.",
+  "Hallpead austa, kulupead kummarda.",
+  "Hirmul on suured silmad.",
+  "Hommik on õhtust targem.",
+  "Igal oinal oma mihklipäev.",
+  "Inimene on kolm korda rumal: esmalt lapsepõlves, siis paari minnes ja lõpuks vanas eas.",
+  "Isaga kaob pool kodu, emaga terve kodu.",
+  "Julge hundi rind on rasvane.",
+  "Jagajale jäävad näpud.",
+  "Kes kahju kardab, see kasu ei saa.",
+  "Kes see muu koera saba kergitab kui mitte koer ise.",
+  "Kes teisele auku kaevab, see ise sisse kukub.",
+  "Kes viimasena naerab, naerab paremini.",
+  "Kingitud hobuse suhu ei vaadata.",
+  "Kus hundist räägid, seal hunt aiataga.",
+  "Küsija suu pihta ei lööda.",
+  "Käbi kännust kaugele ei kuku.",
+  "Kuidas külvad, nõnda lõikad.",
+  "Kus suitsu seal tuld.",
+  "Kümme korda mõõda üks kord lõika.",
+  "Kes ei tööta see ei söö!",
+  "Pada sõimab katelt, ühed mustad mõlemad.",
+  "Kes hunti kardab ärgu metsa mingu.",
+  "Mida Juku ei õpi seda Juhan ei tea.",
+  "Häid lambaid mahub palju ühte lauta.",
+  "Tee tööd töö ajal, aja juttu jutu ajal.",
+  "Põrsast kotis ei osteta.",
+  "Vana karu tantsima ei õpi.",
+  "Enne töö, siis lõbu.",
+  "Suur tükk ajab suu lõhki.",
+  "Pill tuleb pika ilu peale.",
+  "Tänasida toimetusi ära viska homse varna."
+];
+
+// Funktsioon juhusliku vanasõna valimiseks
+function kuvaVanasona() {
+  const juhuslikIndex = Math.floor(Math.random() * vanasonad.length);
+  const vanasonaList = document.getElementById("vanasõna-list");
+  vanasonaList.innerHTML = ""; // tühjendame listi
+  const li = document.createElement("li");
+  li.textContent = vanasonad[juhuslikIndex];
+  vanasonaList.appendChild(li);
+}
+nadalapaeva();
+tellDateET();
+kuvaVanasona();
+    </script>
+</body>
+</html>

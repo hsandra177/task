@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <title>Külastuse logi</title>
+</head>
+<body>
+    <h1>Külastuse logi</h1>
+    <ul>
+        <% if (visits.length === 0) { %>
+            <li>Logi on tühi.</li>
+        <% } else { %>
+            <% visits.forEach(function(visit) { %>
+                <li><%= visit %></li>
+            <% }); %>
+        <% } %>
+    </ul>
+    <a href="/">Avalehele</a> | <a href="/regvisit">Registreeri külastus</a>
+</body>
+</html>
